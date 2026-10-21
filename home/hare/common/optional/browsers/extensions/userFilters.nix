@@ -22,6 +22,8 @@
   ||www.gstatic.com^$third-party,script
   @@||www.gstatic.com/recaptcha/$third-party,script
 
+  ||platform.twitter.com/widgets.js$third-party,domain=~x.com
+
   ! 1 May 2026 https://www.youtube.com
   www.youtube.com##.ytSpecButtonShapeNextEnableBackdropFilterExperiment.ytSpecButtonShapeNextIconOnlyDefault.ytSpecButtonShapeNextSizeM.ytSpecButtonShapeNextOverlay.ytSpecButtonShapeNextText.ytSpecButtonShapeNextHost > .ytSpecTouchFeedbackShapeOverlayTouchResponse.ytSpecTouchFeedbackShapeHost > .ytSpecTouchFeedbackShapeFill
   www.youtube.com##.ytSpecButtonShapeNextEnableBackdropFilterExperiment.ytSpecButtonShapeNextIconLeading.ytSpecButtonShapeNextSizeM.ytSpecButtonShapeNextOverlay.ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextHost > .ytSpecTouchFeedbackShapeOverlayTouchResponse.ytSpecTouchFeedbackShapeHost > .ytSpecTouchFeedbackShapeFill
@@ -30,5 +32,4 @@
 
   ! 3 May 2026 http://localhost:8080
   localhost###search_logo
-
 ''

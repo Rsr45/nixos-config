@@ -1,16 +1,13 @@
 # hosts level sops. see home/[user]/common/optional/sops.nix for home/user level
-
 {
   pkgs,
   lib,
   inputs,
   config,
   ...
-}:
-let
+}: let
   sopsFolder = builtins.toString inputs.nix-secrets + "/sops";
-in
-{
+in {
   #the import for inputs.sops-nix.nixosModules.sops is handled in hosts/common/core/default.nix so that it can be dynamically input according to the platform
 
   sops = {
@@ -49,7 +46,7 @@ in
       "passwords/${config.hostSpec.username}" = {
         neededForUsers = true;
       };
-"passwords/${config.hostSpec.secondUserName}" = {
+      "passwords/${config.hostSpec.secondUserName}" = {
         neededForUsers = true;
       };
       "passwords/${config.hostSpec.adminUserName}" = {
@@ -58,12 +55,12 @@ in
         mode = "0600";
       };
 
-      syncthing-cert={ };
-      syncthing-key={ };
+      syncthing-cert = {};
+      syncthing-key = {};
       searx-secret = {};
       hare-password = {};
-      "mail/efe54676"= {};
-      "mail/efe45676"= {};
+      "mail/efe54676" = {};
+      "mail/efe45676" = {};
       "dnscrypt-cert-key.pem" = {
         # restartUnits = [ "dnscrypt-proxy.service" ];
         # owner = "dnscrypt-proxy";

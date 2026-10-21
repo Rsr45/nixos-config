@@ -7,7 +7,7 @@
     selWinScreenshots = false;
     updateSidebarTitle = true;
     markWindow = true;
-    markWindowPreface = "[Sidebery] ";
+    markWindowPreface = ".";
     copyTreeIndent = "";
     copyMultiBullet = "";
     copyTemplates = "HTML:%B<a href=\"%U\">%CT</a>\nMarkdown:%B[%CT](%U)";
@@ -169,8 +169,8 @@
     animations = true;
     animationSpeed = "norm";
     theme = "proton";
-    density = "compact";
-    colorScheme = "firefox";
+    density = "default";
+    colorScheme = "ff";
     snapNotify = true;
     snapExcludePrivate = true;
     snapInterval = 0;

@@ -1,12 +1,10 @@
 [
-  "https://raw.githubusercontent.com/fmhy/FMHYFilterlist/main/filterlist.txt"
-
+  "https://badblock.celenity.dev/abp/badblock_plus.txt"
   "https://badblock.celenity.dev/abp/click-tracking.txt"
   "https://badblock.celenity.dev/abp/crap.txt"
   "https://badblock.celenity.dev/abp/find-my.txt"
   "https://badblock.celenity.dev/abp/nsa-blocklist-ng.txt"
-
-  # hagezi
+  # "<!-- hagezi -->"
   "https://hagezi-mirror.dnsbunker.org/adblock/ultimate.mini.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/fake.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/popupads.txt"
@@ -17,7 +15,7 @@
   "https://hagezi-mirror.dnsbunker.org/adblock/gambling.mini.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/hoster.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/urlshortener.txt"
-  # "https://hagezi-mirror.dnsbunker.org/adblock/social.txt"
+  "https://hagezi-mirror.dnsbunker.org/adblock/whitelist-referral.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/native.tiktok.extended.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/native.amazon.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/native.apple.txt"
@@ -29,59 +27,55 @@
   "https://hagezi-mirror.dnsbunker.org/adblock/native.vivo.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/native.oppo-realme.txt"
   "https://hagezi-mirror.dnsbunker.org/adblock/native.xiaomi.txt"
-
-  "https://badblock.celenity.dev/abp/badblock_plus.txt"
+  # "<!-- must have -->"
+  "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext"
+  "https://someonewhocares.org/hosts/hosts"
+  "https://raw.githubusercontent.com/fmhy/FMHYFilterlist/main/filterlist.txt"
   "https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/nocoin.txt"
-
-  # allowlists
-  "https://hagezi-mirror.dnsbunker.org/adblock/whitelist-referral.txt"
-
-
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Special%20security%20lists/AntiFaviconList.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Special%20security%20lists/IDNHomographProtectionTotal.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/AntiFakeTransparentImagesList.txt"
-
-  # lol
+  # "<!-- must have non-adblocking -->"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt2@main/Anti-F%D1%96%D0%9C%20List.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/AntiBadCapitalismList.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Sensitive%20lists/AntiGlorificationOfBabiesList.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/AntiCelebBirthList.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Anti%C2%ABGooglePreferredSource%C2%BBList.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Sensitive%20lists/AntiAstrologyList.txt"
-  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Anti-Futa%20List.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Anti-'Christmas%20carols'%20List.txt"
-
-  # horrors beyond comprhension
-  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Sensitive%20lists/AntiWeebBoobGamesList.txt"
-  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/AntiMacroList.txt"
-  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/DeviantARTQualityArtMagnifier.txt"
-  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Anti-Elsagate%20List.txt"
-  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/AntiAbusePorn.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/AntiSubmissiveEroticaList.txt"
-  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/StopAutoplayOnYouTube.txt"
-
-  # "https://easylist.to/easylist/easylist.txt"
-  # "https://easylist.to/easylist/easyprivacy.txt"
-
+  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Sensitive%20lists/AntiWeebBoobGamesList.txt"
+  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Anti-Elsagate%20List.txt"
+  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/AntiThomasTheTankEngineList.txt"
+  # "<!-- base lists -->"
+  "https://easylist.to/easylist/easylist.txt"
+  "https://easylist.to/easylist/easyprivacy.txt"
   "https://raw.githubusercontent.com/yokoffing/filterlists/main/privacy_essentials.txt"
   "https://raw.githubusercontent.com/yokoffing/filterlists/main/block_third_party_fonts.txt"
-  # ============================== Annoyances ==============================
+  # "<!-- Annoyances -->"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/LegitimateURLShortener.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/AnnoyancesList"
   "https://raw.githubusercontent.com/yokoffing/filterlists/main/annoyance_list.txt"
-  # "https://secure.fanboy.co.nz/fanboy-annoyance.txt" # EasyList Cookie List and Fanboy's Social Blocking List are already included
+  "https://secure.fanboy.co.nz/fanboy-annoyance.txt"
   "https://secure.fanboy.co.nz/fanboy-agegate.txt"
+  "https://secure.fanboy.co.nz/fanboy-antifacebook.txt"
   "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt"
-  "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=bpc-paywall-filter.txt" # already using extension so maybe remove this or not?
+  "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=bpc-paywall-filter.txt"
   "https://raw.githubusercontent.com/liamengland1/miscfilters/master/antipaywall.txt"
-  # ===== Better usage for specific sites
+  # "<!-- make usage better for specific sites -->"
   "https://raw.githubusercontent.com/yokoffing/filterlists/main/youtube_clear_view.txt"
-  # ===== not included in DandelionSprout/AnnoyancesList
+  "https://raw.githubusercontent.com/mchangrh/yt-neuter/main/yt-neuter.txt"
+  "https://raw.githubusercontent.com/mchangrh/yt-neuter/main/filters/sponsorblock.txt"
+  "https://raw.githubusercontent.com/mchangrh/yt-neuter/main/filters/nolive.txt"
+  "https://raw.githubusercontent.com/mchangrh/yt-neuter/main/filters/premium.txt"
+  "https://codeberg.org/lunlun-dev/yt-declutter-filters/raw/branch/main/yt-declutter-filters.txt"
+  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/Anti-Elsagate%20List.txt"
+  # "<!-- not included in DandelionSprout's AnnoyancesList -->"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/ImgurPureImageryExperience.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/RedditTrashRemovalService.txt"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/TwitchEvenMorePureViewingExperience.txt"
-  "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/YouTubeYetEvenMorePureVideoExperience.txt"
-
-  # ============================== Regional ==============================
+  # "<!-- regional -->"
   "https://cdn.jsdelivr.net/gh/DandelionSprout/adfilt@master/NorwegianList.txt"
+  "https://filters.adtidy.org/extension/ublock/filters/13.txt"
+  "https://easylist.to/easylistgermany/easylistgermany.txt"
 ]

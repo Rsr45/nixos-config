@@ -2,21 +2,18 @@
   no-large-media: behind-the-scene false
   no-csp-reports: * true
   no-scripting: * true
+  no-large-media: * true
 
   no-scripting: localhost false
   no-scripting: 192.168.1.1 false
-
   no-scripting: duckduckgo.com false
-
   no-scripting: www.youtube.com false
   no-scripting: chatgpt.com false
   no-scripting: www.reddit.com false
   no-scripting: www.deepl.com false
-
   no-scripting: github.com false
   no-scripting: gitlab.com false
   no-scripting: search.nixos.org false
-
   no-scripting: ubs.ikc.edu.tr false
   no-scripting: ide.ikcu.edu.tr false
   no-scripting: ikcu.edu.tr false
@@ -24,12 +21,78 @@
   no-scripting: fmhy.net false
   no-scripting: scispace.com false
   no-scripting: refseek.com false
-
   no-scripting: wotaku.wiki false
-  no-strict-blocking: wotaku.wiki true
   no-scripting: kagane.to false
   no-scripting: weebcentral.com false
   no-scripting: mangafire.to false
   no-scripting: search.brave.com false
   no-scripting: scilit.com false
+  no-scripting: ankergames.net false
+  no-scripting: ankiweb.net false
+  no-scripting: annas-archive.gl false
+  no-scripting: search.brave.com false
+  no-scripting: www.britannica.com false
+  no-scripting: www.canva.com false
+  no-scripting: chatgpt.com false
+  no-scripting: www.deepl.com false
+  no-scripting: www.deviantart.com false
+  no-scripting: donmai.moe false
+  no-scripting: safebooru.donmai.us false
+  no-scripting: duck.ai false
+  no-scripting: duckduckgo.com false
+  no-scripting: filterlists.com false
+  no-scripting: flathub.org false
+  no-scripting: fmhy.net false
+  no-scripting: gitflic.ru false
+  no-scripting: github.com false
+  no-scripting: gitlab.com false
+  no-scripting: accounts.google.com false
+  no-scripting: myaccount.google.com false
+  no-scripting: ubs.ikc.edu.tr false
+  no-scripting: ikcu.edu.tr false
+  no-scripting: ide.ikcu.edu.tr false
+  no-scripting: sbbf.ikcu.edu.tr false
+  no-scripting: itch.io false
+  no-scripting: papercookies.itch.io false
+  no-scripting: www.itemis.com false
+  no-scripting: muse.jhu.edu false
+  no-scripting: www.jstor.org false
+  no-scripting: kagane.to false
+  no-scripting: www.kci.go.kr false
+  no-scripting: localhost false
+  no-scripting: mangafire.to false
+  no-scripting: www.mgm.gov.tr false
+  no-scripting: www.myabandonware.com false
+  no-scripting: www.nexusmods.com false
+  no-scripting: nix-community.github.io false
+  no-scripting: search.nixos.org false
+  no-scripting: odysee.com false
+  no-scripting: ok.ru false
+  no-scripting: keys.openpgp.org false
+  no-scripting: www.pixiv.net false
+  no-scripting: www.reddit.com false
+  no-scripting: refseek.com false
+  no-scripting: sci-bot.ru false
+  no-scripting: sci-hub.ist false
+  no-scripting: scilit.com false
+  no-scripting: scispace.com false
+  no-scripting: store.steampowered.com false
+  no-scripting: www.trendyol.com false
+  no-scripting: wallhaven.cc false
+  no-scripting: weebcentral.com false
+  no-scripting: web.whatsapp.com false
+  no-scripting: wotaku.wiki false
+  no-scripting: www.youtube.com false
+  no-scripting: z-library.sk false
+  no-scripting: www.movy.sx false
+
+  no-large-media: www.britannica.com false
+  no-large-media: www.canva.com false
+  no-large-media: www.deviantart.com false
+  no-large-media: ubs.ikc.edu.tr false
+  no-large-media: www.pixiv.net false
+  no-large-media: www.reddit.com false
+  no-large-media: www.trendyol.com false
+  no-large-media: wallhaven.cc false
+  no-large-media: www.youtube.com false
 ''

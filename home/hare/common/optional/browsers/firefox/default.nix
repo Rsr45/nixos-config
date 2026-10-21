@@ -35,6 +35,20 @@
             installation_mode = "normal_installed";
           };
         };
+        zotero = uuid: {
+          name = uuid;
+          value = {
+            install_url = "https://www.zotero.org/download/connector/dl?browser=firefox";
+            installation_mode = "normal_installed";
+          };
+        };
+        bpc = uuid: {
+          name = uuid;
+          value = {
+            install_url = "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-latest.xpi";
+            installation_mode = "normal_installed";
+          };
+        };
       in
         listToAttrs [
           (extension "ublock-origin" "uBlock0@raymondhill.net")
@@ -50,6 +64,12 @@
           # (extension "augmented-steam" "{1be309c5-3e4f-4b99-927d-bb500eb4fa88}")
           # (extension "libredirect" "7esoorv3@alefvanoon.anonaddy.me")
           (extension "fmhy-safeguard" "{5d554479-7cc4-487f-bd25-d8fc67a42602}")
+          (extension "image-max-url" "maxurl@qsniyg")
+          (extension "auto-tab-discard" "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}")
+          (extension "buster-captcha-solver" "{e58d3966-3d76-4cd9-8552-1582fbc800c1}")
+          (extension "flagfox" "{1018e4d6-728f-4b20-ad56-37578a4de76b}")
+          (bpc "magnolia@12.34" )
+          (zotero "zotero@chnm.gmu.edu" )
         ];
       # To add additional extensions, find it on addons.mozilla.org, find
       # the short ID in the url (like https://addons.mozilla.org/en-US/firefox/addon/!SHORT_ID!/)

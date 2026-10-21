@@ -16,8 +16,7 @@ in
       users.${hostSpec.adminUserName} = {
         isNormalUser = true;
         description = "System administrator";
-        password = "ff";
-        ## hashedPasswordFile = sopsHashedPasswordFile;
+        hashedPasswordFile = sopsHashedPasswordFile;
 
         extraGroups = [
           "wheel"

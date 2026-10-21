@@ -67,15 +67,15 @@ in {
       # ===== uBlock =================
       "ublock-annoyances"
       # ===== Region =================
-      "KOR-0"
-      "DEU-0"
-      "FRA-0"
-      "NLD-0"
-      "GRC-0"
+      # "KOR-0"
+      # "DEU-0"
+      # "FRA-0"
+      # "NLD-0"
+      # "GRC-0"
       # "NOR-0" # already set in user filters eg ../bloclist.nix
-      "RUS-0"
-      "RUS-1"
-      "TUR-0"
+      # "RUS-0"
+      # "RUS-1"
+      # "TUR-0"
     ]
     ++ importedLists;
 }

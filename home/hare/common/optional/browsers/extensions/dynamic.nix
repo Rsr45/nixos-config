@@ -6,6 +6,8 @@
   behind-the-scene * 3p-script noop
   behind-the-scene * image noop
   behind-the-scene * inline-script noop
+  * * 3p block
+  * * 3p-script block
   * * 3p-frame block
   * challenges.cloudflare.com * noop
   * www.google.com * noop
@@ -16,4 +18,47 @@
   twitter.com x.com * noop
 
   www.a101.com.tr identitytoolkit.googleapis.com * allow
+  annas-archive.gl * 3p noop
+  annas-archive.gl * 3p-frame noop
+  annas-archive.gl * 3p-script noop
+  www.canva.com * 3p noop
+  www.canva.com * 3p-frame noop
+  www.canva.com * 3p-script noop
+  chatgpt.com * 3p noop
+  chatgpt.com * 3p-frame noop
+  chatgpt.com * 3p-script noop
+  donmai.moe * 3p noop
+  flathub.org * 3p noop
+  flathub.org * 3p-script noop
+  github.com * 3p noop
+  github.com * 3p-script noop
+  accounts.google.com * 3p noop
+  accounts.google.com * 3p-script noop
+  myaccount.google.com * 3p noop
+  myaccount.google.com * 3p-script noop
+  ubs.ikc.edu.tr * 3p noop
+  ubs.ikc.edu.tr * 3p-frame noop
+  ubs.ikc.edu.tr * 3p-script noop
+  itch.io * 3p noop
+  muse.jhu.edu * 3p noop
+  muse.jhu.edu * 3p-script noop
+  muse.jhu.edu frcapi.com * noop
+  www.nexusmods.com * 3p noop
+  ok.ru * 3p noop
+  www.pixiv.net * 3p noop
+  www.pixiv.net * 3p-script noop
+  www.reddit.com * 3p noop
+  www.reddit.com * 3p-script noop
+  sci-bot.ru * 3p noop
+  store.steampowered.com * 3p noop
+  store.steampowered.com * 3p-script noop
+  www.trendyol.com * 3p noop
+  www.trendyol.com * 3p-script noop
+  twitter.com x.com * noop
+  wallhaven.cc * 3p noop
+  wallhaven.cc * 3p-script noop
+  web.whatsapp.com * 3p noop
+  web.whatsapp.com * 3p-script noop
+  x.com twitter.com * noop
+  www.youtube.com * 3p noop
 ''

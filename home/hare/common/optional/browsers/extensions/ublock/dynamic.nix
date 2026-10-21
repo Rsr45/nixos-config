@@ -16,4 +16,5 @@
   twitter.com x.com * noop
 
   www.a101.com.tr identitytoolkit.googleapis.com * allow
+  www.movy.sx * 3p noop
 ''
