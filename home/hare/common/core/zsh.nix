@@ -18,7 +18,7 @@
     dotDir = "${config.xdg.configHome}/zsh";
 
     zsh-abbr = {
-      enable = false; # why the hell are my quotes gone ??
+      enable = true; # why the hell are my quotes gone ??
       abbreviations = config.home.shellAliases;
     };
 
@@ -31,6 +31,7 @@
         "zsh-users/zsh-completions"
         # "zsh-users/zsh-history-substring-search"
         "MichaelAquilina/zsh-auto-notify"
+        "jeffreytse/zsh-vi-mode"
       ];
     };
 
@@ -39,7 +40,7 @@
       # allows modern completion ui ??
       zstyle ':completion:*' menu select
       # Carapace
-      export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
+      export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
       zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
       zstyle ':completion:*' matcher-list 'm:{[:lower:]}={[:upper:]}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
 
@@ -48,13 +49,25 @@
 
       # zstyle ':completion:*' list-lines 15
 
-      bindkey -e
+      ZVM_SYSTEM_CLIPBOARD_ENABLED=true
+
+      PS1='%F{green}%n%f@%M %F{green}%~%f%# '
 
       bindkey '^ ' menu-complete
       bindkey '^n' menu-complete
       bindkey '^p' reverse-menu-complete
       bindkey '^I' menu-complete
       bindkey '^[[Z' reverse-menu-complete
+
+      # Env variables
+      export BROWSER='firefox'
+      ## NNN file manager
+      export NNN_PLUG='p:preview-tui;s:kdeconnect;c:autojump;d:dups;m:nmount;f:fixname;w:!awww img "$nnn"*'
+      export NNN_OPTS='ae'
+      # export NNN_OPTS='ae -T v' #TODO check if nixpkgs nnn has the newest fix https://github.com/jarun/nnn/commit/35295005374f781af8300293227bbf8de69305df
+      export NNN_TRASH='trash'
+      export NNN_ORDER='t:${config.xdg.userDirs.download};S:/usr/bin'
+      export NNN_TERMINAL='st'
 
       oil () {
           nvim -c 'lua
@@ -113,5 +126,6 @@
           cd "$(command lf -print-last-dir "$@")"
       }
     '';
+    siteFunctions = {};
   };
 }

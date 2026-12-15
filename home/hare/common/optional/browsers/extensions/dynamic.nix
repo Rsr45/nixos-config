@@ -61,4 +61,10 @@
   web.whatsapp.com * 3p-script noop
   x.com twitter.com * noop
   www.youtube.com * 3p noop
+  www.movy.sx * 3p noop
+  accounts.pixiv.net * 3p noop
+  accounts.pixiv.net * 3p-script noop
+  www.flo.com.tr * 3p noop
+  www.flo.com.tr * 3p-frame noop
+  www.flo.com.tr * 3p-script noop
 ''

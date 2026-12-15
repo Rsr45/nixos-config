@@ -41,7 +41,7 @@
         package = pkgs.iosevka-bin.override {
           variant = "SGr-IosevkaTermCurly";
         };
-        name = "Iosevka Term Curly Extended";
+        name = "Iosevka Term Curly";
       };
 
       emoji = {
@@ -95,6 +95,8 @@
       dunst.enable = true;
       mpv.enable = true;
       sioyek.enable = true;
+      zathura.enable = true;
+      sxiv.enable = true;
       qutebrowser.enable = true;
       zen-browser.enable = true;
       zen-browser.profileNames = [

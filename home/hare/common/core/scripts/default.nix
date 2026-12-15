@@ -1,9 +1,4 @@
-{
-  pkgs,
-  config,
-  lib,
-  ...
-}: {
+{...}: {
   imports = [
     ./polkit-auth-gnome.nix
     ./wallpaper-picker-xorg.nix
@@ -28,10 +23,11 @@
     ./denote-sanitize-title.nix
 
     # de utils
-    ./ss-xorg.nix
+    ./screenshot.nix
+    ./switch-windows.nix
     ./bookmarks.nix
+    ./weather.nix
+    ./namaz.nix
+    ./ocr.nix
   ];
-
-  # home.packages = with pkgs; [
-  # ];
 }

@@ -1,1 +1,17 @@
-../../dotfiles/.config/waybar/add.css
+      window#waybar {
+        /* background: alpha(@background,0.7); */
+        background: @background;
+      }
+
+      menu, tooltip {
+        background: @background;
+      }
+
+      #workspaces button.active {
+        border-top: 1px solid @color4;
+        color: @color4;
+      }
+
+    #workspaces button.urgent {
+        color: @color8;
+     }

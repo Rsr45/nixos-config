@@ -14,5 +14,4 @@
   systemd.units.plasma-ksplash.enable = false;
   systemd.user.services.plasma-ksplash.enable = false;
   systemd.services.plasma-ksplash.enable = false;
-
 }

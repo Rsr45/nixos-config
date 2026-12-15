@@ -30,6 +30,10 @@
       url = "github:hyprwm/hyprland-plugins";
       inputs.hyprland.follows = "hyprland";
     };
+    imgborders = {
+      url = "git+https://codeberg.org/zacoons/imgborders.git";
+      inputs.hyprland.follows = "hyprland";
+    };
 
     quickshell = {
       # add ?ref=<tag> to track a tag
@@ -39,6 +43,11 @@
       # Mismatched system dependencies will lead to crashes and other issues.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-qml-support = {
+      url = "git+https://git.outfoxxed.me/outfoxxed/nix-qml-support";
+    };
+
     # Browsers
     firefox.url = "github:nix-community/flake-firefox-nightly";
     firefox.inputs.nixpkgs.follows = "nixpkgs";
@@ -90,18 +99,24 @@
       # inputs.nixpkgs.follows = "nixpkgs";
     };
     millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    # Xmonad
     xmonad-contexts = {
       url = "github:Procrat/xmonad-contexts";
       flake = false;
     };
 
     noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia-shell/cachix";
+      # inputs.nixpkgs.follows = "nixpkgs"; # binary cache needs it commented out.
     };
 
     noctalia-v4 = {
       url = "github:noctalia-dev/noctalia/legacy-v4";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

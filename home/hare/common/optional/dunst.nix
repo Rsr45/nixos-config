@@ -1,6 +1,9 @@
 {...}: {
+  # qs-nscde-flat now owns org.freedesktop.Notifications and provides the
+  # notification popups, history and DND control. Two daemons cannot own
+  # the same bus name, so keep dunst disabled while using qs-nscde-flat.
   services.dunst = {
-    enable = true;
+    enable = false;
     settings = {
       global = {
         ignore_dbusclose = true;

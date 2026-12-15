@@ -6,6 +6,6 @@
   # programs.eww.configDir is now deprecated, please use programs.eww.yuckConfig and programs.eww.scssConfig instead.
   programs.eww = {
     enable = true;
-    configDir = ./conf;
+    # configDir = ./conf;
   };
 }

@@ -5,7 +5,7 @@
 
   programs.noctalia = {
     enable = true;
-    systemd.enable = true;
+    systemd.enable = false;
 
     # settings = {
     #   # This may also be a string or path to a .toml file.

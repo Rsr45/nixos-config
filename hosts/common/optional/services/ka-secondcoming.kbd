@@ -40,13 +40,13 @@
        )
 
   a (t! lhrm   s lmet  )
-  s (t! lhrm   t ralt   )
+  s (t! lhrm   t lalt   )
   d (t! lhrm   r lctrl   )
   f (t! lhrm   d lsft   )
 
   j (t! rhrm   n rsft   )
   k (t! rhrm   a rctrl  )
-  l (t! rhrm   e ralt   )
+  l (t! rhrm   e lalt   )
   y (t! rhrm   i rmet   )
 
   ;; i (fork RA-i RA-S-i (lsft rsft))

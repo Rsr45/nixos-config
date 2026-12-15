@@ -45,22 +45,25 @@
       # ========== Network Configs ==========
       "hosts/common/optional/services/dnscrypt-proxy.nix"
       "hosts/common/optional/services/adguardhome.nix"
-      # "hosts/common/optional/services/opensnitch.nix"
+      "hosts/common/optional/services/opensnitch.nix"
       "hosts/common/optional/services/wireguard.nix"
       "hosts/common/optional/services/syncthing.nix"
       "hosts/common/optional/services/tor.nix"
+      "hosts/common/optional/services/zapret.nix"
+      "hosts/common/optional/services/locate.nix"
 
       # ========== DE/WM Configs ==========
       # "hosts/common/optional/de/kde.nix"
       # "hosts/common/optional/wm/sway.nix"
       # "hosts/common/optional/wm/hyprland.nix"
+      # "hosts/common/optional/wm/fvwm.nix"
       "hosts/common/optional/wm/awesome.nix"
       "hosts/common/optional/wm/hyprland.nix"
 
       # ========== Optional Configs ==========
       "hosts/common/optional/services/greetd.nix"
-      "hosts/common/optional/services/searxng.nix"
-      # "hosts/common/optional/plymouth.nix"
+      # "hosts/common/optional/services/searxng.nix"
+      "hosts/common/optional/plymouth.nix"
       "shared/hosts/steam"
     ])
     # ========== Apocrypha Specific ========
@@ -69,15 +72,54 @@
   ];
 
   # works on x11 not in hyprland
-  services.gnome.gnome-keyring.enable = true;
+  services.gnome.gnome-keyring.enable = false;
   security.pam.services = {
-    login.enableGnomeKeyring = true;
-    greetd.enableGnomeKeyring = true;
-    # seems to fix for hyprland
-    greetd-password.enableGnomeKeyring = true;
+    hare = {
+      enableGnomeKeyring = false;
+      kwallet = {
+        enable = true;
+        forceRun = true;
+      };
+    };
+    login = {
+      enableGnomeKeyring = false;
+      kwallet = {
+        enable = true;
+        forceRun = true;
+      };
+    };
+    greetd = {
+      enableGnomeKeyring = false;
+      kwallet = {
+        enable = true;
+        forceRun = true;
+      };
+    };
+    # seems to fix for hyprland edit: nope
+    greetd-password = {
+      enableGnomeKeyring = false;
+      kwallet = {
+        enable = true;
+        forceRun = true;
+      };
+    };
   };
 
+  # systemd.user.services.pam-kwallet-init = {
+  #   description = "Unlock kwallet from pam credentials";
+  #   wantedBy = ["graphical-session.target"];
+  #   wants = ["graphical-session.target"];
+  #   after = ["graphical-session.target"];
+  #   serviceConfig = {
+  #     Type = "simple";
+  #     ExecStart = "${pkgs.kdePackages.kwallet-pam}/libexec/pam_kwallet_init";
+  #     Slice = "background.slice";
+  #     Restart = "no";
+  #   };
+  # };
+
   services.dbus = {
+    packages = with pkgs.kdePackages; [kwallet];
     brokerPackage = pkgs.dbus-broker.overrideAttrs (old: {
       patches =
         (old.patches or [])
@@ -99,21 +141,28 @@
     # ui.enable = true;
   };
 
-  boot.kernelModules = [
-    "v4l2loopback"
-    "snd-aloop"
-  ];
+  # programs.kde-pim = {
+  #   enable = true;
+  #   kmail = false;
+  #   kontact = true;
+  # };
 
-  boot.extraModulePackages = [
-    config.boot.kernelPackages.v4l2loopback.out
-  ];
-
-  boot.extraModprobeConfig = ''
-    # exclusive_caps: Skype, Zoom, Teams etc. will only show device when actually streaming
-    # card_label: Name of virtual camera, how it'll show up in Skype, Zoom, Teams
-    # https://github.com/umlaeute/v4l2loopback
-    options v4l2loopback exclusive_caps=1 card_label="Virtual Camera"
-  '';
+  # FIXME v4l2loopback module is unsynecd with kernel
+  # boot.kernelModules = [
+  #   "v4l2loopback"
+  #   "snd-aloop"
+  # ];
+  #
+  # boot.extraModulePackages = [
+  #   config.boot.kernelPackages.v4l2loopback.out
+  # ];
+  #
+  # boot.extraModprobeConfig = ''
+  #   # exclusive_caps: Skype, Zoom, Teams etc. will only show device when actually streaming
+  #   # card_label: Name of virtual camera, how it'll show up in Skype, Zoom, Teams
+  #   # https://github.com/umlaeute/v4l2loopback
+  #   options v4l2loopback exclusive_caps=1 card_label="Virtual Camera"
+  # '';
 
   # ========== Host Specification ==========
 
@@ -158,13 +207,13 @@
   ];
   boot.zswap.enable = true;
 
-  i18n.defaultLocale = "tr_TR.UTF-8";
+  i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocales = ["en_IE.UTF-8/UTF-8" "tr_TR.UTF-8/UTF-8"];
   i18n.extraLocaleSettings = {
     # LC_ALL = "en_US.UTF-8"; # This overrides all other LC_* settings.
     ## US no reason to change
     LC_CTYPE = "tr_TR.UTF8";
-    LC_MESSAGES = "tr_TR.UTF-8";
+    LC_MESSAGES = "en_US.UTF-8";
     ## EU Metric units , universal etc
     # LC_MEASUREMENT = "en_IE.UTF-8";
     # LC_TIME = "en_IE.UTF-8";
@@ -266,7 +315,8 @@
 
   services.logind.settings.Login.HandlePowerKey = "poweroff";
 
-  systemd.oomd.enable = true;
+  systemd.oomd.enable = false;
+  services.earlyoom.enable = true;
 
   services = {
     xserver = {
@@ -325,8 +375,9 @@
       enable = true;
       enable32Bit = true;
     };
+    # xpand-noone kernel error
     xone = {
-      enable = true;
+      enable = false;
     };
   };
   #FIXME: one of these slows everything check it out though i do not need aYthing of the sort for now but ehh
@@ -359,9 +410,11 @@
         "nix-command"
         "flakes"
       ];
-      substituters = ["https://hyprland.cachix.org"];
-      trusted-substituters = ["https://hyprland.cachix.org"];
-      trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
+      # substituters = ["https://hyprland.cachix.org"];
+      # trusted-substituters = ["https://hyprland.cachix.org"];
+      # trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
+      extra-substituters = ["https://noctalia.cachix.org"];
+      extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
       # Required so non-root users are allowed to use the above substituter/keys.
       # Use @wheel for all sudo users, or list your username explicitly.
       trusted-users = ["root" "@wheel" "${config.hostSpec.username}" "hare" "admin"];
@@ -374,7 +427,7 @@
   #   nixos.includeAllModules = false;
   # };
 
-  environment.pathsToLink = ["/share/xdg-desktop-portal" "/share/applications" "/share/zsh"];
+  environment.pathsToLink = ["/share/xdg-desktop-portal" "/share/applications" "/share/zsh" "/share/akonadi"];
 
   xdg.portal = {
     enable = true;
@@ -411,10 +464,10 @@
     sessionVariables = {
       # NIXOS_OZONE_WL = "1";
       # ADW_DISABLE_PORTAL = "1";
-      NNN_PLUG = "p:preview-tui;s:kdeconnect;c:autojump;d:dups;m:nmount;f:fixname";
-      NNN_FIFO = "/tmp/nnn.fifo";
-      NNN_OPTS = "He";
-      NNN_TRASH = "trash";
+      # NNN_PLUG = "p:preview-tui;s:kdeconnect;c:autojump;d:dups;m:nmount;f:fixname";
+      # NNN_FIFO = "/tmp/nnn.fifo";
+      # NNN_OPTS = "He";
+      # NNN_TRASH = "trash";
       # wayland
       WLR_NO_HARDWARE_CURSORS = 1;
       NIXOS_OZONE_WL = 1;
@@ -429,10 +482,10 @@
       # RUSTICL_ENABLE = "radeonsi";
       # ROC_ENABLE_PRE_VEGA = "1";
       # DOTNET_CLI_TELEMETRY_OPTOUT = "1";
-      NNN_PLUG = "p:preview-tui;s:kdeconnect;c:autojump;d:dups;m:nmount;f:fixname";
-      NNN_FIFO = "/tmp/nnn.fifo";
-      NNN_OPTS = "He";
-      NNN_TRASH = "trash";
+      # NNN_PLUG = "p:preview-tui;s:kdeconnect;c:autojump;d:dups;m:nmount;f:fixname";
+      # NNN_FIFO = "/tmp/nnn.fifo";
+      # NNN_OPTS = "e";
+      # NNN_TRASH = "trash";
     };
     systemPackages = with pkgs; [
       home-manager
@@ -460,13 +513,11 @@
       xsel
       kernel-hardening-checker
       polkit_gnome
-      seahorse
 
-      xnviewmp
-      kphotoalbum
       kitty
-      foot
-      alacritty
+      # foot
+      wezterm
+      # alacritty
       # (st.overrideAttrs (oldAttrs: rec {
       #   src = fetchFromGitHub {
       #     owner = "LukeSmithxyz";
@@ -483,8 +534,29 @@
       # }))
 
       (st.overrideAttrs (oldAttrs: rec {
+        buildInputs = oldAttrs.buildInputs ++ [harfbuzz imlib2 zlib];
         patches = [
-          ./st-xresources-20260524-688f70a.diff
+          # ./st-xresources-20260524-688f70a.diff
+          # (fetchpatch {
+          #   url = "https://st.suckless.org/patches/rightclickpaste/st-rightclickpaste-0.8.2.diff";
+          #   sha256 = "1y4fkwn911avwk3nq2cqmgb2rynbqibgcpx7yriir0lf2x2ww1b6";
+          # })
+          # (fetchpatch {
+          #   url = "https://st.suckless.org/patches/ligatures/0.8.3/st-ligatures-20200430-0.8.3.diff";
+          #   sha256 = "67b668c77677bfcaff42031e2656ce9cf173275e1dfd6f72587e8e8726298f09";
+          # })
+          (fetchpatch {
+            url = "https://st.suckless.org/patches/bold-is-not-bright/st-bold-is-not-bright-20190127-3be4cf1.diff";
+            sha256 = "1cpap2jz80n90izhq5fdv2cvg29hj6bhhvjxk40zkskwmjn6k49j";
+          })
+          (fetchpatch {
+            url = "https://st.suckless.org/patches/xresources-with-reload-signal/st-xresources-signal-reloading-20220407-ef05519.diff";
+            sha256 = "1hjb1ssv53cv2lz4p9fbd0xpwvq9f3mdd7l16gxb2kdiyyi4gr49";
+          })
+          (fetchpatch {
+            url = "https://st.suckless.org/patches/kitty-graphics-protocol/st-kitty-graphics-20251230-0.9.3.diff";
+            sha256 = "1rkg97qh48b72711xqygq8v3za575z6d4gk3ibjzm8d020wj1225";
+          })
         ];
         # configFile = writeText "config.def.h" (builtins.readFile ./config.h);
         # postPatch = "${oldAttrs.postPatch}\n cp ${configFile} config.def.h";
@@ -510,7 +582,9 @@
       hunspell
       hunspellDicts.tr_TR
       hunspellDicts.en_US
+      hunspellDicts.es_ES
       clinfo
+      hyprlock
 
       # To make kde-dolphin work on non kde
       kdePackages.kde-cli-tools
@@ -577,6 +651,7 @@
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       noto-fonts-color-emoji
+      nerd-fonts.noto
     ];
     fontconfig.enable = true;
     fontconfig.useEmbeddedBitmaps = true;

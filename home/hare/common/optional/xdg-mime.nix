@@ -4,10 +4,10 @@
   ...
 }: let
   browser = [
-    "org.mozilla.firefox.desktop"
+    # "org.mozilla.firefox.desktop"
+    "brave-origin.desktop"
+    "mullvad-browser.desktop"
     "firefox.desktop"
-    "com.brave.Browser.desktop"
-    "brave.desktop"
   ];
   editor = [
     "neovide.desktop"

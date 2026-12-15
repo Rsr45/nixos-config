@@ -34,7 +34,7 @@
           (extension "darkreader" "addon@darkreader.org")
           (extension "violentmonkey" "{aecec67f-0d10-4fa7-b7c7-609a2db280cf}")
           (extension "sponsorblock" "sponsorBlocker@ajay.app")
-          (extension "tridactyl-vim" "tridactyl.vim@cmcaine.co.uk")
+          # (extension "tridactyl-vim" "tridactyl.vim@cmcaine.co.uk")
           (extension "styl-us" "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}")
           # (extension "view-page-archive" "{d07ccf11-c0cd-4938-a265-2a4d6ad01189}")
           # (extension "steam-database" "firefox-extension@steamdb.info")

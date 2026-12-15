@@ -22,6 +22,8 @@ Rectangle {
 
     implicitHeight: column.implicitHeight + 16
 
+    readonly property var visibleWorkspaces: Hyprland.workspaces.values.filter(workspace => workspace.id > 0 && !String(workspace.name).startsWith("special:"))
+
     // Workspace → Nerd Font icon map
     readonly property var workspaceIcons: ({
             // 1: "" // terminal
@@ -49,7 +51,7 @@ Rectangle {
         spacing: 5
 
         Repeater {
-            model: Hyprland.workspaces
+            model: root.visibleWorkspaces
 
             delegate: Item {
                 id: workspaceItem

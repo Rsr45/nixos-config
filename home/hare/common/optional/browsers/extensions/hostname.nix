@@ -85,6 +85,9 @@
   no-scripting: www.youtube.com false
   no-scripting: z-library.sk false
   no-scripting: www.movy.sx false
+  no-scripting: accounts.pixiv.net false
+  no-scripting: unix.stackexchange.com false
+  no-scripting: www.flo.com.tr false
 
   no-large-media: www.britannica.com false
   no-large-media: www.canva.com false
@@ -95,4 +98,5 @@
   no-large-media: www.trendyol.com false
   no-large-media: wallhaven.cc false
   no-large-media: www.youtube.com false
+  no-large-media: www.flo.com.tr false
 ''

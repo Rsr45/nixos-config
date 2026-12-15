@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   services.xserver.windowManager.xmonad = {
-    enable = false;
+    enable = true;
     enableContribAndExtras = true;
     config = builtins.readFile ./xmonad.hs;
     ghcArgs = [
@@ -10,8 +10,9 @@
       "-i${inputs.xmonad-contexts}" # tell ghc to search in the respective nix store path for the module
     ];
     extraPackages = haskellPackages: [
-      haskellPackages.xmonad-contrib
       haskellPackages.monad-logger
+      haskellPackages.dbus
+      haskellPackages.List
     ];
   };
 }

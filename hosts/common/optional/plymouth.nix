@@ -1,6 +1,9 @@
-{ lib, pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.adi1090x-plymouth-themes ];
+  lib,
+  pkgs,
+  ...
+}: {
+  # environment.systemPackages = [ pkgs.adi1090x-plymouth-themes ];
   boot = {
     kernelParams = [
       "quiet" # shut up kernel output prior to prompts

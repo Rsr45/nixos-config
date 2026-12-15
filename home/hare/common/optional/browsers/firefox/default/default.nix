@@ -4,6 +4,12 @@
   config,
   ...
 }: {
+  xdg.configFile = {
+    "tridactyl/tridactylrc" = {
+      source = ../../floorp/tridactylrc;
+    };
+  };
+
   programs.firefox = {
     profiles = {
       default =
@@ -106,6 +112,7 @@
           '';
 
           settings = {
+            "extensions.quarantineIgnoredByUser.tridactyl.vim@cmcaine.co.uk" = true;
             # General
             "widget.gtk.libadwaita-colors.enabled" = false;
             "browser.tabs.inTitlebar" = 0;

@@ -22,9 +22,9 @@
     #   ];
     # };
     configPath = "${config.xdg.configHome}/mozilla/firefox";
-    # nativeMessagingHosts = with pkgs; [
-    #   tridactyl-native
-    # ];
+    nativeMessagingHosts = with pkgs; [
+      tridactyl-native
+    ];
 
     policies = {
       ExtensionSettings = with builtins; let
@@ -52,24 +52,26 @@
       in
         listToAttrs [
           (extension "ublock-origin" "uBlock0@raymondhill.net")
-          # (extension "adnauseam" "adnauseam@rednoise.org") ## cool
           (extension "sidebery" "{3c078156-979c-498b-8990-85f7987dd929}")
           (extension "darkreader" "addon@darkreader.org")
           (extension "violentmonkey" "{aecec67f-0d10-4fa7-b7c7-609a2db280cf}")
           (extension "sponsorblock" "sponsorBlocker@ajay.app")
-          # (extension "tridactyl-vim" "tridactyl.vim@cmcaine.co.uk")
+          (extension "tridactyl-vim" "tridactyl.vim@cmcaine.co.uk")
           (extension "styl-us" "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}")
-          # (extension "view-page-archive" "{d07ccf11-c0cd-4938-a265-2a4d6ad01189}")
-          # (extension "steam-database" "firefox-extension@steamdb.info")
-          # (extension "augmented-steam" "{1be309c5-3e4f-4b99-927d-bb500eb4fa88}")
-          # (extension "libredirect" "7esoorv3@alefvanoon.anonaddy.me")
           (extension "fmhy-safeguard" "{5d554479-7cc4-487f-bd25-d8fc67a42602}")
           (extension "image-max-url" "maxurl@qsniyg")
           (extension "auto-tab-discard" "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}")
           (extension "buster-captcha-solver" "{e58d3966-3d76-4cd9-8552-1582fbc800c1}")
           (extension "flagfox" "{1018e4d6-728f-4b20-ad56-37578a4de76b}")
-          (bpc "magnolia@12.34" )
-          (zotero "zotero@chnm.gmu.edu" )
+          (bpc "magnolia@12.34")
+          (zotero "zotero@chnm.gmu.edu")
+          (extension "keepassxc-browser" "keepassxc-browser@keepassxc.org")
+          (extension "duckduckgo-for-firefox" "jid1-ZAdIEUB7XOzOJw@jetpack")
+          # (extension "adnauseam" "adnauseam@rednoise.org") ## cool
+          # (extension "view-page-archive" "{d07ccf11-c0cd-4938-a265-2a4d6ad01189}")
+          # (extension "steam-database" "firefox-extension@steamdb.info")
+          # (extension "augmented-steam" "{1be309c5-3e4f-4b99-927d-bb500eb4fa88}")
+          # (extension "libredirect" "7esoorv3@alefvanoon.anonaddy.me")
         ];
       # To add additional extensions, find it on addons.mozilla.org, find
       # the short ID in the url (like https://addons.mozilla.org/en-US/firefox/addon/!SHORT_ID!/)

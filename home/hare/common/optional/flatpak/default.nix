@@ -8,16 +8,16 @@
   ];
 
   services.flatpak.packages = [
-    "com.obsproject.Studio"
+    # "com.obsproject.Studio"
     "app.grayjay.Grayjay"
     # got to make sure updates are independent from my sproutic nix updates
     "chat.simplex.simplex"
-    "com.brave.Browser"
-    "org.mozilla.firefox"
+    # "com.brave.Browser"
+    # "net.mullvad.MullvadBrowser"
     # Discord use one of them
-    "dev.vencord.Vesktop"
+    # "dev.vencord.Vesktop"
     "org.equicord.equibop"
-    "moe.kopuz.kopuz"
+    # "moe.kopuz.kopuz"
     rec {
       appId = "com.msob7y.namida";
       sha256 = "0q18cxwxy9p258ad9ybvsyi574zg4c1xbgwfpw177n596hhm5m4j";

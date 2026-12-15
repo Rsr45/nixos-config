@@ -4,7 +4,7 @@
   ...
 }: {
   programs = {
-    starship.enableFishIntegration = true;
+    starship.enableFishIntegration = false;
     carapace.enableFishIntegration = false;
     zoxide.enableFishIntegration = true;
     eza.enableFishIntegration = false;
@@ -33,23 +33,10 @@
       };
 
       gitignore = "curl -sL https://www.gitignore.io/api/$argv";
-      # grease = "nvim -c 'lua require(\"oil\").open()' $argv";
-      canola = "nvim -c 'lua require('canola').open()' $argv";
-      # oil = ''
-      #   nvim -c 'lua
-      #     oil = require("oil")
-      #     oil.open()
-      #
-      #     -- Override the close action to also quit nvim when oil closes
-      #     local original_close = oil.close
-      #     oil.close = function(...)
-      #       original_close(...)
-      #       vim.schedule(function() vim.cmd("quit") end)
-      #     end'
-      # '';
+      # oil = "nvim -c 'lua require(\"oil\").open()' $argv";
       oil = ''
         nvim -c 'lua
-          oil = require("canola")
+          oil = require("oil")
           oil.open()
 
           -- Override the close action to also quit nvim when oil closes
@@ -82,8 +69,8 @@
         # stty lwrap undef
         # stty lnext undef
 
-        # The command function allows one to alias this function to `nnn` without
-        # making an infinitely recursive alias
+        # The command function allows one to alias this function to
+        # `nnn` without making an infinitely recursive alias
         command nnn $argv
 
         if test -e $NNN_TMPFILE
@@ -93,7 +80,8 @@
       '';
       lf = ''
         # `command` is needed in case `lfcd` is aliased to `lf`.
-        # Quotes will cause `cd` to not change directory if `lf` prints nothing to stdout due to an error.
+        # Quotes will cause `cd` to not change directory if `lf`
+        # prints nothing to stdout due to an error.
         cd "$(command lf -print-last-dir $argv)"
       '';
       y = ''
@@ -111,8 +99,6 @@
     # bind -M insert ctrl-p backward-char
     # bind -M insert ctrl-e cancel
 
-    preferAbbrs = true;
-    shellAbbrs = config.home.shellAliases;
     plugins = [
       # Enable a plugin (here grc for colorized command output) from nixpkgs
       {

@@ -65,6 +65,7 @@ in {
         # restartUnits = [ "dnscrypt-proxy.service" ];
         # owner = "dnscrypt-proxy";
       };
+      wg-key-cloudflare = {};
       # nextcloud-admin = {
       #   owner = "nextcloud";
       # };

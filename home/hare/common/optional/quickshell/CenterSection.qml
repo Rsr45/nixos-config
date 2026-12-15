@@ -19,5 +19,12 @@ Rectangle {
         // Workspaces {}
 
         TimeDate {}
+        // AnalogClock {}
+        // AnalogClockSkeumorpic {}
+
+        // Loader {
+        //     Layout.alignment: Qt.AlignHCenter
+        //     source: "modules/verticalAnalogClock.qml"
+        // }
     }
 }

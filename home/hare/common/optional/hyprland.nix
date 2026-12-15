@@ -37,17 +37,19 @@ in {
     configType = "lua";
     # package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
     # portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-    package = null;
-    portalPackage = null;
+    # package = null;
+    # portalPackage = null;
     plugins = [
       # inputs.hyprland-plugins.packages.${pkgs.system}.hyprbars
       # inputs.hyprland-plugins.packages.${pkgs.system}.hyprexpo
       # inputs.hyprland-plugins.packages.${pkgs.system}.borders-plus-plus
       # inputs.hyprland-plugins.packages.${pkgs.stdenv.hostPlatform.system}.hyprbars
       # inputs.hyprland-plugins.packages.${pkgs.stdenv.hostPlatform.system}.borders-plus-plus
+      # inputs.imgborders.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.hyprlandPlugins.imgborders
     ];
 
-    extraConfig = import ./hypr.nix {inherit config lib;};
+    extraConfig = import ./hypr.nix {inherit config lib pkgs;};
 
     # settings = {
     #   mod = {

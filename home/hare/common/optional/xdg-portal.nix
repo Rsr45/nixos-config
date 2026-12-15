@@ -11,7 +11,8 @@
       extraPortals = with pkgs; [
         xdg-desktop-portal-wlr
         xdg-desktop-portal-gtk
-        inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland
+        # inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland
+        xdg-desktop-portal-hyprland
         # kdePackages.xdg-desktop-portal-kde
         # xdg-desktop-portal-termfilechooser
       ];
@@ -25,9 +26,9 @@
 
         # common -> empty -> portals.conf file
         common = {
-          default = ["gtk"];
-          "org.freedesktop.impl.portal.ScreenCast" = ["hyprland" "wlr"];
-          "org.freedesktop.impl.portal.Screenshot" = ["hyprland" "wlr"];
+          # default = ["gtk"];
+          # "org.freedesktop.impl.portal.ScreenCast" = ["hyprland" "wlr"];
+          # "org.freedesktop.impl.portal.Screenshot" = ["hyprland" "wlr"];
           "org.freedesktop.impl.portal.Secret" = ["gnome-keyring"];
           "org.freedesktop.impl.portal.Inhibit" = ["none"];
 

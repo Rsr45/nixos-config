@@ -1,4 +1,7 @@
-{...}: {
+{pkgs, ...}: {
+  home.packages = [
+    pkgs.i3bar-river
+  ];
   programs.i3status-rust = {
     enable = true;
     bars = {
@@ -28,6 +31,16 @@
           }
           {block = "sound";}
           {
+            block = "custom";
+            command = "weather --plain=1";
+            interval = 300;
+          }
+          {
+            block = "custom";
+            command = "namaz --waybar";
+            interval = 60;
+          }
+          {
             block = "time";
             interval = 60;
             format = " $timestamp.datetime(f:'%a %d/%m %R') ";
@@ -43,7 +56,7 @@
           };
         };
         # icons = "awesome5";
-        # theme = "gruvbox-dark";
+        theme = "gruvbox-dark";
       };
     };
   };

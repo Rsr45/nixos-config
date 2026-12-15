@@ -54,7 +54,7 @@
         package = pkgs.iosevka-bin.override {
           variant = "SGr-IosevkaTermCurly";
         };
-        name = "Iosevka Term Curly Extended";
+        name = "Iosevka Term Curly";
       };
 
       emoji = {

@@ -28,6 +28,10 @@
           path = "/home/hare/Music";
           devices = ["phone"];
         };
+        # "Documents" = {
+        #   path = "/home/hare/Documents";
+        #   devices = ["phone"];
+        # };
         # "Example" = {
         #   path = "/home/myusername/Example";
         #   devices = [ "device1" ];

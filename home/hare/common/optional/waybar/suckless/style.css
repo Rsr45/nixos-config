@@ -1,1 +1,103 @@
-../../../dotfiles/.config/waybar/suckless/style.css
+@import url("colors.css");
+
+* {
+    /* all:unset; */
+    font-family: "Geist Mono";
+    font-size: 11pt;
+    padding: 0;
+    margin: 0;
+}
+
+
+window#waybar { 
+    background-color: @background;
+    color: @foreground;
+}
+
+
+.modules-left {
+	background-color: @color4;
+	/* padding: 0px 0px 0px 0px; */
+}
+
+
+.modules-right {
+	background-color: @color4;
+	/* padding: 0px 0px 0px 0px; */
+    color: @background
+}
+
+#workspaces {
+}
+
+#workspaces button {
+    /* padding: 0px 11px 0px 11px;  */
+    /* min-width: 1px; */
+    color: @background
+}
+
+
+#workspaces button.focused { 
+	/* padding: 0px 11px 0px 11px;  */
+	/* background-color: @background; */
+	color: @foreground;
+}
+
+
+#mode { 
+	 background-color: #900000;
+	 color: @foreground;
+     /* padding: 0px 5px 0px 5px; */
+     border: 1px solid #2f343a;
+}
+
+
+#window {
+    color: @background;
+    background-color: @color4;
+    /* padding: 0px 10px 0px 10px; */
+}
+
+tooltip {
+    background-color: @background;
+}
+
+tooltip * {
+    background-color: @background;
+}
+
+window#waybar.empty #window {
+	background-color: @background;
+	color: @background;
+}
+
+
+window#waybar.empty {
+	/* background-color: transparent; */
+}
+
+
+#network, #temperature, #backlight, #pulseudio, #battery {
+    /* padding: 0px 15px 0px 15px; */
+}
+
+#clock {
+	/* margin: 0px 15px 0px 15px; */
+}
+
+
+/* #tray{ */
+/*    padding: 0px 8px 0px 5px; */
+/*    margin: 0px 5px 0px 5px; */
+/*    color: @foreground; */
+/* } */
+
+
+#battery.critical {
+   color: #ff5555;
+}
+
+
+#network.disconnected {
+    color: #ff5555;
+}

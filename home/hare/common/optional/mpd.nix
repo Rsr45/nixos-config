@@ -5,8 +5,8 @@
       enable = true;
       extraConfig = ''
         audio_output {
-        type "pipewire"
-        name "MPD Output"
+          type "pipewire"
+          name "MPD Output"
         }
       '';
 
@@ -22,8 +22,9 @@
 
   home.packages = with pkgs; [
     mpc
-    euphonica
-    ymuse
+    # euphonica
+    # ymuse
+    ncmpcpp
     # cantata
     # rmpc
   ];

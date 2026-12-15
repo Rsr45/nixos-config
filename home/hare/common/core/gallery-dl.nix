@@ -68,16 +68,22 @@
 
               "pixiv":
               {
-                  "directory": [ "__clearnet_05_pixiv" ],
+                  "directory": {
+                    "sanity_level == 2 and x_restrict == 0": [ "__clearnet_05_pixiv" ],
+                    "sanity_level == 4 and x_restrict == 0": [ "__clearnet_05_pixiv_sensitive" ],
+                    "sanity_level == 6 and x_restrict == 0": [ "__clearnet_05_pixiv_sensitive" ],
+                    "x_restrict == 1": [ "__clearnet_05_pixiv_nsfw" ],
+                    "": ["__clearnet_05_pixiv_unsorted"]
+                  },
                   "filename": {
-                      "sanity_level == 2 and x_restrict == 0 and width >= height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_horiz_g_{category!l}_p{num}.{extension}",
-                      "sanity_level == 2 and x_restrict == 0 and width < height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_vert_g_{category!l}_p{num}.{extension}",
+                      "sanity_level == 2 and x_restrict == 0 and width >= height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_horiz_2_{category!l}_p{num}.{extension}",
+                      "sanity_level == 2 and x_restrict == 0 and width < height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_vert_2_{category!l}_p{num}.{extension}",
 
-                      "sanity_level == 4 and x_restrict == 0 and width >= height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_horiz_s_{category!l}_p{num}.{extension}",
-                      "sanity_level == 4 and x_restrict == 0 and width < height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_vert_s_{category!l}_p{num}.{extension}",
+                      "sanity_level == 4 and x_restrict == 0 and width >= height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_horiz_4_{category!l}_p{num}.{extension}",
+                      "sanity_level == 4 and x_restrict == 0 and width < height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_vert_4_{category!l}_p{num}.{extension}",
 
-                      "sanity_level == 6 and x_restrict == 0 and width >= height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_horiz_q_{category!l}_p{num}.{extension}",
-                      "sanity_level == 6 and x_restrict == 0 and width < height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_vert_q_{category!l}_p{num}.{extension}",
+                      "sanity_level == 6 and x_restrict == 0 and width >= height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_horiz_6_{category!l}_p{num}.{extension}",
+                      "sanity_level == 6 and x_restrict == 0 and width < height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_vert_6_{category!l}_p{num}.{extension}",
 
                       "x_restrict == 1 and width >= height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_horiz_e_{category!l}_p{num}.{extension}",
                       "x_restrict == 1 and width < height": "=={user[name]!l:${sanitize}}--{id}__{width}x{height}_vert_e_{category!l}_p{num}.{extension}",

@@ -14,7 +14,7 @@ Rectangle {
         anchors.topMargin: 10
         spacing: 0
 
-	TimeDate {}
+        TimeDate {}
         Workspaces {}
         Window {}
         // Submap {}

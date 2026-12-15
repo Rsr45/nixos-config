@@ -5,8 +5,6 @@
   services.adguardhome = {
     enable = true;
     openFirewall = true;
-    # host = "127.0.0.1";
-    # port = 3003;
     settings = {
       http.address = "127.0.0.1:3003";
       dns = {
@@ -35,9 +33,18 @@
         "@@||cdn.donmai.us^$important"
         "@@||safebooru.donmai.us^$important"
         "@@||zerochan.net^$important"
+        "@@||shima.donmai.us^$important"
+        "@@||danbooru.donmai.us^$important"
+        "@@||yande.re^$important"
+        "@@||konachan.com^$important"
+        "@@||immoralstudios.itch.io^$important"
         "@@||wotaku.wiki^$important"
         "@@||weebcentral.com^$important"
         "@@||update.sleazyfork.org^$important"
+        "@@||pixiv.net^$important"
+        "@@||rentry.org^$important"
+        "@@||assets.mmsrg.com^$important" # mediamarkt
+        "@@||mycliplister.com^$important" # mediamarkt
       ];
 
       whitelist_filters =

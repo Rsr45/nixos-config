@@ -12,13 +12,14 @@
         "2606:4700:110:8073:7642:3083:5718:7ca4/128"
       ];
       dns = [
-        "1.1.1.1"
-        "1.0.0.1"
-        "2606:4700:4700::1111"
-        "2606:4700:4700::1001"
+        "127.0.0.1:5335"
+        # "1.1.1.1"
+        # "1.0.0.1"
+        # "2606:4700:4700::1111"
+        # "2606:4700:4700::1001"
       ];
-      # privateKeyFile = config.age.secrets.wg-key-laptop.path;
-      privateKey = "6P+ntvHx/4omkrpVW5GIePgX7R9GFXxsU621A/YDUls=";
+      mtu = 1280;
+      privateKeyFile = config.sops.secrets.wg-key-cloudflare.path;
       peers = [
         {
           publicKey = "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=";

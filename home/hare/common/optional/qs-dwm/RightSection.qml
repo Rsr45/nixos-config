@@ -14,10 +14,10 @@ Rectangle {
         anchors.right: parent.right
         spacing: 0
 
-	VpnNM {}
-	Weather {}
-	Volume {}
-	Mem {}
-	Disk {}
+        VpnNM {}
+        Weather {}
+        Volume {}
+        Mem {}
+        Disk {}
     }
 }

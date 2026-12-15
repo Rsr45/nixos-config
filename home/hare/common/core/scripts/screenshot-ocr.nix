@@ -28,7 +28,7 @@
         echo "Select the region to OCR..."
 
         # 1. Capture the selected region
-        if ! grim -g "$(slurp)" "$TMPFILE"; then
+        if ! grim -g "$(slurp -d)" "$TMPFILE"; then
             echo "Screenshot cancelled or failed."
             exit 1
         fi

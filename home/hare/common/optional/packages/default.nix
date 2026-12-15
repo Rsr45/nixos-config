@@ -2,408 +2,695 @@
   pkgs,
   pkgsUnstable,
   config,
-  inputs,
   lib,
   ...
 }: {
-  home.packages = with pkgs; [
-    # RSS Feed
-    # bulletty # cool but no script
-    newsboat
-    python314Packages.pygments
-    # runapp
-    # kew
-    droidcam
-    # scrcpy
-    wl-screenrec # gpu heavy
-    wf-recorder # cpu heavy
-    keepassxc
-    uutils-coreutils
-    shellcheck
-    nsxiv
+  xresources.properties = {
+    "*scrollBar" = true;
+    "*scrollstyle" = "xterm";
+    "*scrollbar*thumb" = builtins.toFile "t.xbm" ''
+      #define t_width 1
+      #define t_height 1
+      static unsigned char t_bits[] = {
+        0xff
+      };
+    '';
+    "*scrollBarBorder" = 0;
+    "*internalBorder" = 5;
+    "xterm*scrollbar*background" = "${config.lib.stylix.colors.withHashtag.base05}";
+    "xterm*scrollbar*foreground" = "${config.lib.stylix.colors.withHashtag.base00}";
 
-    bubblewrap
-    moc
-    cmus
-    edir
-    ouch
-    pistol
-    xcolor
-    # inputs.tagstudio.packages.${pkgs.stdenv.hostPlatform.system}.tagstudio # build error
-    hyprpicker
+    "xterm*font" = "${config.stylix.fonts.monospace.name}";
+    "! xterm*faceSize" = "${toString config.stylix.fonts.sizes.terminal}";
 
-    # Music
-    # kew
+    "st.font" = "${config.stylix.fonts.monospace.name}:size=${toString config.stylix.fonts.sizes.terminal}";
+    "st.foreground" = "${config.lib.stylix.colors.withHashtag.base05}";
+    "st.cursorColor" = "${config.lib.stylix.colors.withHashtag.base05}";
+    "st.background" = "${config.lib.stylix.colors.withHashtag.base00}";
 
-    dvtm
-    gimp-with-plugins
-    # Web
-    # lynx
-    # elinks # build error
-    # links2
-    # readability-cli
-    # openmw
-    lm_sensors
-    htop
-    ffmpeg-full
-    ffmpegthumbnailer
-    gifski
-    wl-kbptr
-    anki
-    lyx
-
-    # Media
-    picard
-    kid3-qt
-    goldendict-ng
-    pkgsUnstable.brave-origin
-    vlc
-    vlc-bittorrent
-    # kdePackages.elisa
-    gram
-    qview
-    qimgv
-    audacious
-    audacious-plugins
-    musikcube
-    # strawberry
-    # pkgsUnstable.deadbeef-with-plugins
-    # quodlibet-full
-    # fooyin # flatpak is used
-    qmmp
-
-    ## Documents
-    kdePackages.okular
-
-    ## Creative
-    krita
-    kdePackages.kdenlive
-
-    ## Util
-    kdePackages.kleopatra
-
-    mullvad-browser
-    fluffychat
-
-    metadata-cleaner
-
-    awww
-    vips
-    epub-thumbnailer
-    poppler-utils
-    mediainfo
-    ffmpegthumbnailer
-
-    xclip
-    xev
-    wl-clipboard
-    ps3iso-utils
-    ps3-disc-dumper
-    libnotify
-    pwvucontrol
-    ## Application Launchers
-    rofi
-    warp
-    fsel
-    python3
-    enchant
-    xdpyinfo
-    xdotool
-
-    darktable
-    digikam
-    shotwell
-    ## Screenshot and such
-    grim
-    slurp
-    satty
-
-    maim
-    tesseract
-    xwayland-satellite
-
-    # tmux-sessionizer
-
-    wev
-    # rmpc
-    wiremix
-    # doxx
-    # broot
-    trashy
-    # --- Bar/Framework ---
-    # inputs.quickshell.packages.${system}.default
-    # inputs.noctalia.packages.${system}.default
-    quickshell
-    # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-    # inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.with-cli
-    # --- MISC ---
-    # just
-    # mask
-    # xh
-    # du-dust
-    # hyperfine
-    # xan
-    # uutils-coreutils
-    # odin
-    # cmake
-    # libtool
-    # graphviz
-    # python314
-    imagemagick
-
-    aria2
-    # --- 3DR ---
-    # freecad # vtk build error
-    blender
-    # --- EMU ---
-    (heroic.override {
-      extraPkgs = pkgs':
-        with pkgs'; [
-          gamescope
-          gamemode
-        ];
-    })
-    ppsspp
-    pcsx2
-    # uzdoom
-    # crispy-doom # # use thi or dsda or woof>>
-    # dsda-doom
-    # woof-doom
-    # eternity
-
-    texliveMedium
-    libsecret
-    ueberzugpp
-    chafa
-
-    bcal
-    pdd
-    kalker
-    qalculate-qt
-
-    alejandra
-    pngquant
-
-    oxipng
-
-    (writeShellApplication {
-      name = "screenshot-full";
-      bashOptions = [
-        "errexit"
-        "nounset"
-        "pipefail"
-      ];
-      runtimeInputs = with pkgs; [
-        grim
-        wl-clipboard
-        exiftool
-        libnotify
-        coreutils
-      ];
-      text = ''
-         # Define the directory and filename
-         SCREENSHOT_DIR="''${XDGPICTURESDIR:-$HOME/Pictures}/Screenshots"
-         FILENAME="$(date +'%Y%m%dT%H%M%S')__screenshot.png"
-         FILEPATH="$SCREENSHOT_DIR/$FILENAME"
-         USER_COMMENT="Screenshot"
-
-        # Check if the capture was successful
-         if grim "$FILEPATH"; then
-             # Write to exif metadata Screenshot like in apple's scrennshot taken
-             exiftool -overwrite_original -UserComment="$USER_COMMENT" "$FILEPATH"
-
-             # Copy the image to the clipboard
-             wl-copy < "$FILEPATH"
-
-             # Send a success notification
-             notify-send -i "$FILEPATH" "Full Screenshot Captured" "Saved to: $FILEPATH\nCopied to clipboard."
-         else
-             # Send an error notification
-             notify-send -u critical "Screenshot Failed" "Could not capture the screen with grim."
-         fi
-      '';
-    })
-
-    (writeShellApplication {
-      name = "screenshot-region";
-      bashOptions = [
-        "errexit"
-        "nounset"
-        "pipefail"
-      ];
-      runtimeInputs = with pkgs; [
-        grim
-        slurp
-        wl-clipboard
-        exiftool
-        libnotify
-        coreutils
-      ];
-      text = ''
-        # Define the directory where screenshots will be saved.
-        # Uses XDG Pictures directory if available, otherwise defaults to ~/Pictures/Screenshots.
-        SCREENSHOT_DIR="''${XDGPICTURESDIR:-$HOME/Pictures}/Screenshots"
-
-        # Define the filename with the current date and time.
-        FILENAME="$(date +'%Y%m%dT%H%M%S')__screenshot_region.png"
-        FILEPATH="$SCREENSHOT_DIR/$FILENAME"
-        USER_COMMENT="Screenshot Region"
-
-        # Prompt the user to select a region using slurp.
-        # If a region is selected, slurp outputs the geometry.
-        GEOMETRY=$(slurp || true)
-
-        if [ -n "$GEOMETRY" ]; then
-            if grim -g "$GEOMETRY" "$FILEPATH"; then
-                # Set User Comment Field in Exif Metadata to Screenshot Region
-                exiftool -overwrite_original -UserComment="$USER_COMMENT" "$FILEPATH"
-
-                # Copy the saved image to the clipboard using wl-copy.
-                wl-copy < "$FILEPATH"
-
-                # Send a success notification with the file path and an icon.
-                notify-send -i "$FILEPATH" "Screenshot Captured" "Saved to: $FILEPATH\nCopied to clipboard."
-            else
-                notify-send -u critical "Screenshot Failed" "Could not capture image with grim."
-            fi
-        else
-            # Notify if the user cancelled the selection.
-            notify-send "Screenshot Cancelled" "No region selected."
-        fi
-      '';
-    })
-
-    (writeShellApplication {
-      name = "colorpicker";
-      bashOptions = [
-        "errexit"
-        "nounset"
-        "pipefail"
-      ];
-      runtimeInputs = with pkgs; [
-        grim
-        slurp
-        wl-clipboard
-        libnotify
-        imagemagick
-        coreutils
-      ];
-      text = ''
-        showhelp() {
-            echo "A basic wlroots compatible color picker script."
-            echo ""
-            echo "Usage:"
-            echo "  wl-color-picker [options]"
-            echo ""
-            echo "Options:"
-            echo "    --no-notify   Don't show a system notification of copied color"
-            echo "    --help        Show this help"
-        }
-
-        NO_NOTIFY=0
-
-        while [ "''${1-}" ]; do
-            case $1 in
-                '-h' | '--help' | 'help' | '?' )
-                    showhelp
-                    exit
-                    ;;
-                '--no-notify' )
-                    NO_NOTIFY=1
-                    ;;
-            esac
-
-            shift
-        done
-
-        # Check if running under wayland.
-        if [ "$WAYLAND_DISPLAY" = "" ]; then
-            echo "Error: This color picker must be run under a valid wayland session." >&2
-            exit 1
-        fi
-
-        # Get color position
-        position=$(slurp -b 00000000 -p)
-
-        if [ -z "$position" ]; then
-            exit 1 # User cancelled selection
-        fi
-
-        # Sleep at least for a second to prevent issues with grim always
-        # returning improper color.
-        sleep 1
-
-        # Store the hex color value using graphicsmagick or imagemagick.
-        if command -v /usr/bin/gm > /dev/null 2>&1; then
-            color=$(grim -g "$position" -t png - \
-                | /usr/bin/gm magick - -format '%[pixel:p{0,0}]' txt:- \
-                | tail -n 1 \
-                | rev \
-                | cut -d ' ' -f 1 \
-                | rev
-            )
-        else
-            color=$(grim -g "$position" -t png - \
-                | magick - -format '%[pixel:p{0,0}]' txt:- \
-                | tail -n 1 \
-                | cut -d ' ' -f 4
-            )
-        fi
-
-        # Copy color to clipboard (Default behavior, same as old 'clipboard' command)
-        echo "$color" | wl-copy -n
-
-        if [ $NO_NOTIFY -ne 1 ]; then
-            notify-send "Color copied to clipboard." "$color"
-        fi
-      '';
-    })
-
-    (writeShellApplication {
-      name = "tmux-sessionizer";
-      bashOptions = [
-        "errexit"
-        "nounset"
-        "pipefail"
-      ];
-      runtimeInputs = with pkgs; [
-        findutils
-        procps
-        tmux
-        coreutils
-      ];
-      text = ''
-        if [[ $# -eq 1 ]]; then
-            selected=$1
-        else
-            selected=$(find ~/Dev ~/Projects ~/ ~/Personal -mindepth 1 -maxdepth 1 -type d | fzf)
-        fi
-
-        if [[ -z $selected ]]; then
-            exit 0
-        fi
-
-        selected_name=$(basename "$selected" | tr . _)
-        tmux_running=$(pgrep tmux)
-
-        if [[ -z $TMUX ]] && [[ -z $tmux_running ]]; then
-            tmux new-session -s "$selected_name" -c "$selected"
-            exit 0
-        fi
-
-        if ! tmux has-session -t="$selected_name" 2> /dev/null; then
-            tmux new-session -ds "$selected_name" -c "$selected"
-        fi
-
-        tmux switch-client -t "$selected_name"
-      '';
-    })
-  ];
+    "st.color0" = "${config.lib.stylix.colors.withHashtag.base00}";
+    "st.color1" = "${config.lib.stylix.colors.withHashtag.base08}";
+    "st.color2" = "${config.lib.stylix.colors.withHashtag.base0B}";
+    "st.color3" = "${config.lib.stylix.colors.withHashtag.base0A}";
+    "st.color4" = "${config.lib.stylix.colors.withHashtag.base0D}";
+    "st.color5" = "${config.lib.stylix.colors.withHashtag.base0E}";
+    "st.color6" = "${config.lib.stylix.colors.withHashtag.base0C}";
+    "st.color7" = "${config.lib.stylix.colors.withHashtag.base05}";
+    "st.color8" = "${config.lib.stylix.colors.withHashtag.base02}";
+    "st.color9" = "${config.lib.stylix.colors.withHashtag.base08}";
+    "st.color10" = "${config.lib.stylix.colors.withHashtag.base0B}";
+    "st.color11" = "${config.lib.stylix.colors.withHashtag.base0A}";
+    "st.color12" = "${config.lib.stylix.colors.withHashtag.base0D}";
+    "st.color13" = "${config.lib.stylix.colors.withHashtag.base0E}";
+    "st.color14" = "${config.lib.stylix.colors.withHashtag.base0C}";
+    "st.color15" = "${config.lib.stylix.colors.withHashtag.base07}";
+    "st.color16" = "${config.lib.stylix.colors.withHashtag.base09}";
+    "st.color17" = "${config.lib.stylix.colors.withHashtag.base0F}";
+    "st.color18" = "${config.lib.stylix.colors.withHashtag.base01}";
+    "st.color19" = "${config.lib.stylix.colors.withHashtag.base02}";
+    "st.color20" = "${config.lib.stylix.colors.withHashtag.base04}";
+    "st.color21" = "${config.lib.stylix.colors.withHashtag.base06}";
+  };
 
   programs = {
+    vifm.enable = true;
+    xplr = {
+      enable = true;
+      extraConfig = ''
+        -- Plugins
+        require("type-to-nav").setup()
+
+
+        local kdeconnect_share = {
+          help = "share via kdeconnect",
+          messages = {
+            {
+              BashExecSilently0 = [===[
+                set -u
+
+                # Set to 1 to use desktop notifications instead of xplr log messages.
+                notify=0
+
+                note() {
+                  if [ "$notify" -eq 1 ] && command -v notify-send >/dev/null 2>&1; then
+                    notify-send -a "Kdeconnect" "$*"
+                  elif [ -n "''${XPLR:-}" ]; then
+                    "$XPLR" -m 'LogInfo: %q' "$*"
+                  else
+                    printf '[Kdeconnect] %s\n' "$*" >&2
+                  fi
+                }
+
+                paths=()
+                if [ -s "''${XPLR_PIPE_SELECTION_OUT:-}" ]; then
+                  mapfile -d "" -t paths < "$XPLR_PIPE_SELECTION_OUT"
+                elif [ -n "''${XPLR_FOCUS_PATH:-}" ]; then
+                  paths=("$XPLR_FOCUS_PATH")
+                fi
+
+                if [ "''${#paths[@]}" -eq 0 ]; then
+                  note "Nothing to send (no selection and no focused file)"
+                  exit 1
+                fi
+
+                files=()
+                for path in "''${paths[@]}"; do
+                  if [ -f "$path" ]; then
+                    files+=("$path")
+                  else
+                    note "Skipping (not a regular file): $path"
+                  fi
+                done
+
+                if [ "''${#files[@]}" -eq 0 ]; then
+                  note "No regular files to send"
+                  exit 1
+                fi
+
+                mapfile -t devices < <(kdeconnect-cli --list-available --name-only 2>/dev/null)
+                if [ "''${#devices[@]}" -eq 0 ]; then
+                  note "No paired and available devices"
+                  exit 1
+                fi
+
+                # Wayland uses bemenu, X11 uses dmenu.  Return 2 when no suitable
+                # picker is available, 1 when the user cancels.
+                pick_device() {
+                  if [ -n "''${WAYLAND_DISPLAY:-}" ] || [ "''${XDG_SESSION_TYPE:-}" = "wayland" ]; then
+                    if command -v bemenu >/dev/null 2>&1; then
+                      printf '%s\n' "''${devices[@]}" | bemenu -p 'KDE Connect device'
+                      return $?
+                    fi
+                    return 2
+                  fi
+
+                  if [ -n "''${DISPLAY:-}" ] || [ "''${XDG_SESSION_TYPE:-}" = "x11" ]; then
+                    if command -v dmenu >/dev/null 2>&1; then
+                      printf '%s\n' "''${devices[@]}" | dmenu -p 'KDE Connect device'
+                      return $?
+                    fi
+                    return 2
+                  fi
+
+                  if command -v bemenu >/dev/null 2>&1; then
+                    printf '%s\n' "''${devices[@]}" | bemenu -p 'KDE Connect device'
+                    return $?
+                  elif command -v dmenu >/dev/null 2>&1; then
+                    printf '%s\n' "''${devices[@]}" | dmenu -p 'KDE Connect device'
+                    return $?
+                  fi
+
+                  return 2
+                }
+
+                if [ "''${#devices[@]}" -eq 1 ]; then
+                  device="''${devices[0]}"
+                else
+                  picked=$(pick_device)
+                  picker_status=$?
+                  if [ "$picker_status" -eq 2 ]; then
+                    device="''${devices[0]}"
+                    note "No menu picker found; using $device"
+                  elif [ "$picker_status" -ne 0 ] || [ -z "$picked" ]; then
+                    note "No KDE Connect device selected"
+                    exit 1
+                  else
+                    device="$picked"
+                  fi
+                fi
+
+                failed=0
+                for file in "''${files[@]}"; do
+                  if ! kdeconnect-cli --name "$device" --share "$file"; then
+                    failed=1
+                  fi
+                done
+
+                if [ "$failed" -eq 0 ]; then
+                  note "Sent ''${#files[@]} file(s) to $device"
+                  "$XPLR" -m 'ClearSelection'
+                else
+                  note "Some files could not be sent to $device"
+                fi
+              ]===],
+            },
+          },
+        }
+
+        -- Wrap an action so it returns to default mode after its messages finish.
+        -- Use this for keys in the temporary ; mode, the way nnn plugin shortcuts
+        -- return to normal mode.
+        local function returning_to_default(action)
+          local messages = {}
+          for _, message in ipairs(action.messages) do
+            messages[#messages + 1] = message
+          end
+          messages[#messages + 1] = "PopMode"
+          messages[#messages + 1] = { SwitchModeBuiltin = "default" }
+          return {
+            help = action.help,
+            messages = messages,
+          }
+        end
+
+        -- Optional ;s shortcut via a dedicated custom mode.  Each key performs its
+        -- action and returns to default mode, like nnn's plugin shortcuts.  Add more
+        -- keys with returning_to_default(...), for example:
+        --   n = returning_to_default(some_other_action),
+        xplr.config.modes.custom.plugins = {
+          name = "plugins",
+          key_bindings = {
+            on_key = {
+              enter = {
+                help = "default mode",
+                messages = {
+                  "PopMode",
+                  { SwitchModeBuiltin = "default" },
+                },
+              },
+              s = returning_to_default(kdeconnect_share),
+            },
+          },
+        }
+
+        xplr.config.modes.builtin.default.key_bindings.on_key[";"] = {
+          help = "plugins",
+          messages = {
+            { SwitchModeCustom = "plugins" },
+          },
+        }
+
+        -- keybinds
+        xplr.config.modes.builtin.default.key_bindings.on_key['*'] = {
+          help = 'toggle exe',
+          messages = {
+            {
+              BashExecSilently0 = [===[
+                  f="$XPLR_FOCUS_PATH"
+                  if [ -x "$f" ]; then chmod -x "$f"; else chmod +x "$f"; fi
+                  "$XPLR" -m 'ExplorePwd'
+                  "$XPLR" -m 'FocusPath: %q' "$f"
+                ]===],
+            },
+          },
+        }
+
+        xplr.config.modes.builtin.default.key_bindings.on_key.R = {
+          help = "batch rename",
+          messages = {
+            {
+              BashExec = [===[
+               SELECTION=$(cat "''${XPLR_PIPE_SELECTION_OUT:?}")
+               NODES=''${SELECTION:-$(cat "''${XPLR_PIPE_DIRECTORY_NODES_OUT:?}")}
+               if [ "$NODES" ]; then
+                 echo -e "$NODES" | renamer
+                 "$XPLR" -m ExplorePwdAsync
+               fi
+             ]===],
+            },
+          },
+        }
+
+
+        -- This is a Lua-pattern port of the font-lock matchers used by
+        -- `denote-dired-mode' in denote.el (4.3.1):
+        --
+        --   denote-faces-directory-matcher
+        --   date identifier regexp
+        --   denote-faces-identifier-matcher
+        --   denote-faces-title-matcher
+        --   denote-faces-keywords-matcher
+        --   denote-faces-signature-matcher
+        --   delimiter regexp
+        --   extension regexp
+        --
+        -- Lua patterns have no `\|` alternation, so every Emacs alternation branch
+        -- becomes a separate Lua pattern in the `patterns` list.  The engine picks
+        -- the branch whose delimiter comes first, which is what the non-greedy
+        -- `[^/]*?` in the Emacs regexes does.
+        --
+        -- Font-lock in Denote applies faces without overriding earlier matches, so
+        -- this engine also uses first-match-wins.
+
+        -- Approximate the Denote faces with xplr colors.  Change these freely.
+        local colors = {
+            directory = "LightCyan",  -- denote-faces-subdirectory (bold)
+            date = "LightBlue",       -- denote-faces-date / -year / -month / -day / -time
+            title = "White",          -- denote-faces-title
+            keywords = "LightGreen",  -- denote-faces-keywords
+            signature = "Yellow",     -- denote-faces-signature
+            delimiter = "DarkGray",   -- denote-faces-delimiter + -time-delimiter
+            extension = "DarkGray",   -- denote-faces-extension
+        }
+
+        -- Emacs regexp: \\(?1:.*/\\)[^/]*$
+        -- Lua: (.*/)[^/]*$
+        -- Not used for the basename column, but kept for completeness.
+        local directory_rule = {
+            name = "directory",
+            pattern = "(.*/)[^/]*$",
+            capture = 1,
+            color = "directory",
+        }
+
+        -- Emacs regexp:
+        -- \\(?1:[0-9]\\{4\\}\\)\\(?2:[0-9]\\{2\\}\\)\\(?3:[0-9]\\{2\\}\\)
+        -- \\(?7:T\\)\\(?4:[0-9]\\{2\\}\\)\\(?5:[0-9]\\{2\\}\\)\\(?6:[0-9]\\{2\\}\\)
+        --
+        -- Lua:
+        -- (%d%d%d%d)(%d%d)(%d%d)(T)(%d%d)(%d%d)(%d%d)
+        --
+        -- Lua captures are numbered in opening-parenthesis order:
+        -- 1=year 2=month 3=day 4=T 5=hour 6=minute 7=second.
+        local date_rule = {
+            name = "date-identifier",
+            pattern = "(%d%d%d%d)(%d%d)(%d%d)(T)(%d%d)(%d%d)(%d%d)",
+            parts = {
+                { 1, "date" },
+                { 2, "date" },
+                { 3, "date" },
+                { 4, "delimiter" }, -- the T in 20240519T073456
+                { 5, "date" },
+                { 6, "date" },
+                { 7, "date" },
+            },
+        }
+
+        -- Emacs regexp:
+        -- @@\\(?1:[^/]*?\\)\\(@@\\|--\\|__\\|==\\|\\.\\)[^/]*$
+        -- @@\\(?1:[^/]*\\)$
+        --
+        -- Lua branches, one per Emacs alternative:
+        local identifier_rule = {
+            name = "identifier",
+            patterns = {
+                "@@()[^/]-()@@[^/]*$",
+                "@@()[^/]-()%-%-[^/]*$",
+                "@@()[^/]-()__[^/]*$",
+                "@@()[^/]-()==[^/]*$",
+                "@@()[^/]-()%.[^/]*$",
+                "@@()[^/]*()$",
+            },
+            span = true,
+            color = "date",
+        }
+
+        -- Emacs regexp:
+        -- --\\(?1:[^/]*?\\)\\(@@\\|__\\|==\\|\\.\\)[^/]*$
+        -- --\\(?1:[^/]*\\)$
+        local title_rule = {
+            name = "title",
+            patterns = {
+                "%-%-()[^/]-()@@[^/]*$",
+                "%-%-()[^/]-()__[^/]*$",
+                "%-%-()[^/]-()==[^/]*$",
+                "%-%-()[^/]-()%.[^/]*$",
+                "%-%-()[^/]*()$",
+            },
+            span = true,
+            color = "title",
+        }
+
+        -- Emacs regexp:
+        -- __\\(?1:[^/]*?\\)\\(@@\\|--\\|__\\|==\\|\\.\\)[^/]*$
+        -- __\\(?1:[^/]*\\)$
+        local keywords_rule = {
+            name = "keywords",
+            patterns = {
+                "__()[^/]-()@@[^/]*$",
+                "__()[^/]-()%-%-[^/]*$",
+                "__()[^/]-()__[^/]*$",
+                "__()[^/]-()==[^/]*$",
+                "__()[^/]-()%.[^/]*$",
+                "__()[^/]*()$",
+            },
+            span = true,
+            color = "keywords",
+        }
+
+        -- Emacs regexp:
+        -- ==\\(?1:[^/]*?\\)\\(@@\\|--\\|__\\|==\\|\\.\\)[^/]*$
+        -- ==\\(?1:[^/]*\\)$
+        local signature_rule = {
+            name = "signature",
+            patterns = {
+                "==()[^/]-()@@[^/]*$",
+                "==()[^/]-()%-%-[^/]*$",
+                "==()[^/]-()__[^/]*$",
+                "==()[^/]-()==[^/]*$",
+                "==()[^/]-()%.[^/]*$",
+                "==()[^/]*()$",
+            },
+            span = true,
+            color = "signature",
+        }
+
+        -- Emacs regexp: \\(@@\\|--\\|__\\|==\\)
+        local delimiter_rule = {
+            name = "delimiters",
+            patterns = { "@@", "%-%-", "__", "==" },
+            color = "delimiter",
+        }
+
+        -- Emacs regexp: \\..*$
+        local extension_rule = {
+            name = "extension",
+            pattern = "%..*$",
+            color = "extension",
+        }
+
+        local rules = {
+            directory_rule,
+            date_rule,
+            identifier_rule,
+            title_rule,
+            keywords_rule,
+            signature_rule,
+            delimiter_rule,
+            extension_rule,
+        }
+
+        local function resolve_color(name)
+            return colors[name] or name
+        end
+
+        local function apply_paint(styles, painted, from, to, style)
+            if not from or not to or from > to then
+                return
+            end
+
+            for i = from, to do
+                if not painted[i] then
+                    styles[i] = style
+                    painted[i] = true
+                end
+            end
+        end
+
+        -- Locate string captures inside a match.  Denote's date regexp has seven
+        -- ordinary captures; this maps each capture to a byte range.
+        local function capture_ranges(text, match_start, captures)
+            local ranges = {}
+            local search_from = match_start
+
+            for index, value in ipairs(captures) do
+                if type(value) == "string" then
+                    local from, to = text:find(value, search_from, true)
+
+                    if from then
+                        ranges[index] = { from, to }
+                        search_from = to + 1
+                    end
+                end
+            end
+
+            return ranges
+        end
+
+        -- A rule with `patterns` and `span = true` has two position captures:
+        -- () before the content and () after it.  Choose the branch whose content
+        -- ends first, mirroring the non-greedy `[^/]*?` with alternation.
+        local function apply_span_rule(text, rule, styles, painted, style)
+            local init = 1
+
+            while init <= #text do
+                local best = nil
+
+                for _, pattern in ipairs(rule.patterns) do
+                    local s, e, content_start, content_end = text:find(pattern, init)
+
+                    if s and type(content_start) == "number" and type(content_end) == "number" then
+                        if not best
+                            or s < best.s
+                            or (s == best.s and content_end < best.content_end)
+                        then
+                            best = {
+                                s = s,
+                                e = e,
+                                content_start = content_start,
+                                content_end = content_end,
+                            }
+                        end
+                    end
+                end
+
+                if not best then
+                    break
+                end
+
+                -- The second empty capture () points at the delimiter, so the
+                -- content itself ends one byte earlier.
+                apply_paint(styles, painted, best.content_start, best.content_end - 1, style)
+                init = best.e + 1
+
+                -- Safety for an empty whole match.
+                if init <= best.s then
+                    init = best.s + 1
+                end
+            end
+        end
+
+        local function apply_parts_rule(text, rule, styles, painted, style_by_name)
+            local init = 1
+
+            while init <= #text do
+                local found = { text:find(rule.pattern, init) }
+                local s = found[1]
+                local e = found[2]
+
+                if not s then
+                    break
+                end
+
+                local captures = {}
+                for i = 3, #found do
+                    captures[#captures + 1] = found[i]
+                end
+
+                local ranges = capture_ranges(text, s, captures)
+
+                for _, part in ipairs(rule.parts) do
+                    local range = ranges[part[1]]
+                    local style = style_by_name(part[2])
+
+                    if range then
+                        apply_paint(styles, painted, range[1], range[2], style)
+                    end
+                end
+
+                init = e + 1
+
+                if init <= s then
+                    init = s + 1
+                end
+            end
+        end
+
+        local function apply_whole_rule(text, rule, styles, painted, style)
+            local init = 1
+
+            while init <= #text do
+                local s, e = text:find(rule.pattern, init)
+
+                if not s then
+                    break
+                end
+
+                apply_paint(styles, painted, s, e, style)
+                init = e + 1
+
+                if init <= s then
+                    init = s + 1
+                end
+            end
+        end
+
+        local function apply_capture_rule(text, rule, styles, painted, style)
+            local init = 1
+
+            while init <= #text do
+                local found = { text:find(rule.pattern, init) }
+                local s = found[1]
+                local e = found[2]
+                local capture_start = found[3]
+                local capture_end = found[4]
+
+                if not s then
+                    break
+                end
+
+                if type(capture_start) == "number" and type(capture_end) == "number" then
+                    apply_paint(styles, painted, capture_start, capture_end, style)
+                elseif type(capture_start) == "string" then
+                    local from, to = text:find(capture_start, s, true)
+                    apply_paint(styles, painted, from, to, style)
+                else
+                    apply_paint(styles, painted, s, e, style)
+                end
+
+                init = e + 1
+
+                if init <= s then
+                    init = s + 1
+                end
+            end
+        end
+
+        local function render_name(text, base_style)
+            local styles = {}
+            local painted = {}
+            local style_cache = {}
+
+            for i = 1, #text do
+                styles[i] = base_style
+            end
+
+            local function style_by_name(name)
+                local resolved = resolve_color(name)
+
+                if not resolved then
+                    return base_style
+                end
+
+                if not style_cache[resolved] then
+                    style_cache[resolved] = xplr.util.style_mix({
+                        base_style,
+                        { fg = resolved },
+                    })
+                end
+
+                return style_cache[resolved]
+            end
+
+            for _, rule in ipairs(rules) do
+                local style = style_by_name(rule.color)
+
+                if rule.parts then
+                    apply_parts_rule(text, rule, styles, painted, style_by_name)
+                elseif rule.patterns and rule.span then
+                    apply_span_rule(text, rule, styles, painted, style)
+                elseif rule.patterns then
+                    for _, pattern in ipairs(rule.patterns) do
+                        apply_whole_rule(text, { pattern = pattern }, styles, painted, style)
+                    end
+                elseif rule.capture then
+                    apply_capture_rule(text, rule, styles, painted, style)
+                elseif rule.pattern then
+                    apply_whole_rule(text, rule, styles, painted, style)
+                end
+            end
+
+            local parts = {}
+            local run_start = 1
+            local run_style = styles[1]
+
+            for i = 2, #text + 1 do
+                if i > #text or styles[i] ~= run_style then
+                    parts[#parts + 1] = xplr.util.paint(
+                        text:sub(run_start, i - 1),
+                        run_style
+                    )
+                    run_start = i
+                    run_style = styles[i]
+                end
+            end
+
+            return table.concat(parts)
+        end
+
+        xplr.fn.custom.fmt_denote_filename = function(m)
+            local base_style = xplr.util.style_mix({
+                xplr.util.lscolor(m.absolute_path),
+                m.style or {},
+            })
+
+            local rendered = (m.tree or "") .. (m.prefix or "")
+
+            if m.meta and m.meta.icon then
+                rendered = rendered .. m.meta.icon .. " "
+            end
+
+            rendered = rendered .. render_name(m.relative_path, base_style)
+
+            if m.is_dir then
+                rendered = rendered .. xplr.util.paint("/", base_style)
+            end
+
+            rendered = rendered .. (m.suffix or "") .. " "
+
+            return rendered
+        end
+
+        -- Column 1 is the index column, column 2 is the file-name column.
+        xplr.config.general.table.row.cols[2].format = "custom.fmt_denote_filename"
+
+      '';
+
+      #   ''
+      #
+      #   require("wl-clipboard").setup {
+      #     copy_command = "wl-copy -t text/uri-list",
+      #     paste_command = "wl-paste",
+      #     keep_selection = true,
+      #   }
+      # '';
+      plugins = {
+        # wl-clipboard = pkgs.fetchFromGitHub {
+        #   owner = "sayanarijit";
+        #   repo = "wl-clipboard.xplr";
+        #   rev = "a3ffc87460c5c7f560bffea689487ae14b36d9c3";
+        #   hash = "sha256-I4rh5Zks9hiXozBiPDuRdHwW5I7ppzEpQNtirY0Lcks=";
+        # };
+        type-to-nav = pkgs.fetchFromGitHub {
+          owner = "sayanarijit";
+          repo = "type-to-nav.xplr";
+          rev = "de817bd19c56b7cbb1c39c05e4412b7f188b548c";
+          hash = "sha256-BBIGX0gLJeX3F0wn22IGUr/qzlL4ryh0RjsZURJ1xq4=";
+        };
+        # local-plugin = "/home/user/.config/plugins/local-plugin";
+      };
+    };
     nnn.enable = true;
-    ranger.enable = true;
-    joshuto.enable = true;
     lf = {
       enable = true;
       extraConfig = ''
@@ -640,74 +927,76 @@
   services.kdeconnect.enable = true;
 
   programs = {
-    vicinae = {
-      enable = true;
-      # systemd.enable = false;
-      settings = {
-        "launcher_window" = {
-          rounding = 0;
-          "client_side_decorations" = {
-            # "enabled": true,
-            # // @Deprecated: prefer the top-level launcher_window.rounding.
-            # // "rounding": 10,
-            "border_width" = 2;
-            #
-            # // Draws drop shadows on the client side, ONLY if we are a layer surface.
-            # // We assume that non layer surfaces may already have drop shadows drawn by the compositor.
-            # // In order to play well with blur, we do NOT allow drop shadows if the compositor doesn't support
-            # // the ext-background-effect protocol (which allows defining a specific region to blur).
-            # # "shadow_size": 12
-          };
-        };
-
-        "close_on_focus_loss" = true;
-        "keybinding" = "emacs";
-        "input_server" = {
-          "enabled" = false;
-        };
-        "font" = {
-          "rendering" = "native";
-        };
-        "providers" = {
-          "applications" = {
-            "preferences" = {
-              "defaultAction" = "launch";
-              # launchPrefix = "runapp";
-            };
-          };
-          "clipboard" = {
-            "enabled" = false;
-            "preferences" = {
-              # "encryption" = true;
-              "eraseOnStartup" = true;
-              "ignorePasswords" = false;
-              "monitoring" = false;
-            };
-          };
-          "developer" = {
-            "enabled" = false;
-          };
-          "manage-shortcuts" = {
-            "enabled" = false;
-          };
-          "raycast-compat" = {
-            "enabled" = false;
-          };
-          "snippets" = {
-            "enabled" = false;
-          };
-          "theme" = {
-            "enabled" = false;
-          };
-        };
-      };
-    };
+    # vicinae = {
+    #   enable = true;
+    #   # systemd.enable = false;
+    #   settings = {
+    #     "launcher_window" = {
+    #       rounding = 0;
+    #       "client_side_decorations" = {
+    #         # "enabled": true,
+    #         # // @Deprecated: prefer the top-level launcher_window.rounding.
+    #         # // "rounding": 10,
+    #         "border_width" = 2;
+    #         #
+    #         # // Draws drop shadows on the client side, ONLY if we are a layer surface.
+    #         # // We assume that non layer surfaces may already have drop shadows drawn by the compositor.
+    #         # // In order to play well with blur, we do NOT allow drop shadows if the compositor doesn't support
+    #         # // the ext-background-effect protocol (which allows defining a specific region to blur).
+    #         # # "shadow_size": 12
+    #       };
+    #     };
+    #
+    #     "close_on_focus_loss" = true;
+    #     "keybinding" = "emacs";
+    #     "input_server" = {
+    #       "enabled" = false;
+    #     };
+    #     "font" = {
+    #       "rendering" = "native";
+    #     };
+    #     "providers" = {
+    #       "applications" = {
+    #         "preferences" = {
+    #           "defaultAction" = "launch";
+    #           # launchPrefix = "runapp";
+    #         };
+    #       };
+    #       "clipboard" = {
+    #         "enabled" = false;
+    #         "preferences" = {
+    #           # "encryption" = true;
+    #           "eraseOnStartup" = true;
+    #           "ignorePasswords" = false;
+    #           "monitoring" = false;
+    #         };
+    #       };
+    #       "developer" = {
+    #         "enabled" = false;
+    #       };
+    #       "manage-shortcuts" = {
+    #         "enabled" = false;
+    #       };
+    #       "raycast-compat" = {
+    #         "enabled" = false;
+    #       };
+    #       "snippets" = {
+    #         "enabled" = false;
+    #       };
+    #       "theme" = {
+    #         "enabled" = false;
+    #       };
+    #     };
+    #   };
+    # };
   };
   programs.gpg.enable = true;
   services.gpg-agent = {
     enable = true;
-    pinentry.package = pkgs.pinentry-gnome3;
+    pinentry.package = pkgs.pinentry-qt;
   };
 
   programs.neovide.enable = true;
+
+  programs.opencode.enable = true;
 }
